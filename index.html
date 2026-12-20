@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +7,10 @@
 <title>Happy Birthday Mohammed</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+    color: white;
+}
 
 body {
     margin: 0;
@@ -16,87 +18,97 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 25px 0;
+    padding: 45px 15px;
     font-family: Arial, sans-serif;
     background: linear-gradient(
         to bottom,
         #078b43 0%, #078b43 33.33%,
-        #fff 33.33%, #fff 66.66%,
+        #ffffff 33.33%, #ffffff 66.66%,
         #171717 66.66%, #171717 100%
     );
+    background-attachment: fixed;
     overflow-x: hidden;
-    overflow-y: auto;
 }
 
+/* Syrian flag stars */
 .stars {
     position: fixed;
-    top: 46%;
+    top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     color: #d71920;
-    font-size: 55px;
-    letter-spacing: 12px;
+    font-size: 75px;
+    letter-spacing: 22px;
     white-space: nowrap;
+    z-index: 1;
 }
 
+/* Main card */
 .card {
     position: relative;
     z-index: 2;
-    width: 90%;
-    max-width: 450px;
-    padding: 30px 24px;
+    width: 95%;
+    max-width: 850px;
+    padding: 35px 45px;
     text-align: center;
     border-radius: 24px;
-    background: rgba(10, 17, 13, .92);
-    border: 1px solid #ffffff55;
+    background: rgba(10, 17, 13, .78);
+    border: 1px solid #ffffff66;
     box-shadow: 0 0 25px #ffffff30;
     animation: glow 3s infinite ease-in-out;
 }
 
-* { color: white; }
-
+/* Whale */
 .whale {
-    font-size: 55px;
+    font-size: 65px;
     margin-bottom: 10px;
     animation: float 3s infinite ease-in-out;
+    filter: drop-shadow(0 0 12px white);
 }
 
 h1 {
-    font-size: 27px;
+    font-size: 35px;
     text-shadow: 0 0 12px white;
+    letter-spacing: 3px;
 }
 
 h2 {
-    font-size: 25px;
-    letter-spacing: 2px;
+    font-size: 30px;
+    letter-spacing: 4px;
+    text-shadow: 0 0 15px white;
 }
 
 .message {
-    font-size: 15px;
-    line-height: 2;
-    text-shadow: 0 0 7px #ffffff88;
+    max-width: 100%;
+    margin: 25px auto;
+    font-size: 17px;
+    line-height: 2.1;
+    text-shadow: 0 0 8px #ffffff88;
 }
 
 button {
     background: #087e40;
     border: 1px solid white;
-    padding: 12px 25px;
+    padding: 13px 30px;
     border-radius: 30px;
     cursor: pointer;
-    font-size: 15px;
+    font-size: 16px;
     margin-top: 15px;
     box-shadow: 0 0 12px #ffffff55;
+    transition: .3s;
 }
 
 button:hover {
     box-shadow: 0 0 25px white;
-    transform: scale(1.06);
+    transform: scale(1.07);
 }
 
 #effects {
     display: none;
-    margin-top: 22px;
-    font-size: 34px;
+    margin-top: 25px;
+    font-size: 38px;
+    text-shadow: 0 0 15px white;
+    animation: appear 1s ease;
 }
 
 .emoji {
@@ -107,22 +119,64 @@ button:hover {
     animation: fall linear forwards;
 }
 
+/* Animations */
 @keyframes glow {
     0%, 100% {
         box-shadow: 0 0 12px #ffffff25;
     }
     50% {
-        box-shadow: 0 0 30px #ffffff75;
+        box-shadow: 0 0 35px #ffffff85;
     }
 }
 
 @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-13px);
+    }
 }
 
 @keyframes fall {
-    to { transform: translateY(110vh) rotate(360deg); }
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .card {
+        padding: 25px 18px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .message {
+        font-size: 15px;
+    }
+
+    .stars {
+        font-size: 38px;
+        letter-spacing: 10px;
+    }
 }
 </style>
 </head>
@@ -136,9 +190,11 @@ button:hover {
     <div class="whale">🐳</div>
 
     <h1>HAPPY BIRTHDAY</h1>
+
     <h2>MOHAMMED 💚</h2>
 
     <div class="message">
+
         Today is your special day, and I just want
         to wish you the happiest birthday ever! 🎂
 
@@ -174,15 +230,27 @@ button:hover {
 
         <br><br>
 
+        May your future be brighter than ever,
+        your heart always be full of happiness,
+        and your dreams become reality.
+
+        <br><br>
+
         HAPPY BIRTHDAY ONCE AGAIN! 💝
+
         <br>
+
         WISHING YOU THE BEST ALWAYS! 🌝
+
     </div>
 
-    <button onclick="surprise()">OPEN YOUR SURPRISE 💐</button>
+    <button onclick="surprise()">
+        OPEN YOUR SURPRISE 💐
+    </button>
 
     <div id="effects">
         💐 🌝 🎂 💝 🐳
+
         <p>YOU DESERVE THE BEST! ✨</p>
     </div>
 
@@ -190,19 +258,33 @@ button:hover {
 
 <script>
 function surprise() {
+
     document.getElementById("effects").style.display = "block";
 
-    const emojis = ["💐","🌝","🎂","💝","🐳","💚","✨","🎉"];
+    const emojis = [
+        "💐", "🌝", "🎂", "💝",
+        "🐳", "💚", "✨", "🎉"
+    ];
 
-    for(let i = 0; i < 60; i++) {
+    for (let i = 0; i < 60; i++) {
+
         let e = document.createElement("div");
+
         e.className = "emoji";
-        e.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
-        e.style.left = Math.random()*100 + "vw";
-        e.style.fontSize = (20 + Math.random()*20) + "px";
-        e.style.animationDuration = (3 + Math.random()*4) + "s";
+
+        e.innerHTML =
+            emojis[Math.floor(Math.random() * emojis.length)];
+
+        e.style.left = Math.random() * 100 + "vw";
+
+        e.style.fontSize =
+            (20 + Math.random() * 20) + "px";
+
+        e.style.animationDuration =
+            (3 + Math.random() * 4) + "s";
 
         document.body.appendChild(e);
+
         setTimeout(() => e.remove(), 8000);
     }
 }
@@ -210,3 +292,8 @@ function surprise() {
 
 </body>
 </html>
+
+
+
+
+
