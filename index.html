@@ -1,99 +1,124 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday 🌸</title>
+<title>عيد ميلاد محمد</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
-    height: 100vh;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Tahoma, sans-serif;
+    background: linear-gradient(135deg, #ffe0eb, #e5d9ff, #d7f4ff);
     overflow: hidden;
-    background: linear-gradient(135deg, #180b20, #4b183b, #160d28);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    font-family: Georgia, serif;
-}
-
-.garden {
-    position: relative;
-    width: 100%;
-    height: 65vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.flower {
-    position: absolute;
-    font-size: 65px;
-    animation: float 3s ease-in-out infinite;
-    filter: drop-shadow(0 0 15px #ff8acb);
-}
-
-.flower:nth-child(1) { top: 15%; left: 20%; }
-.flower:nth-child(2) { top: 40%; left: 65%; animation-delay: .5s; }
-.flower:nth-child(3) { top: 65%; left: 30%; animation-delay: 1s; }
-.flower:nth-child(4) { top: 10%; left: 70%; animation-delay: 1.5s; }
-.flower:nth-child(5) { top: 70%; left: 75%; animation-delay: .8s; }
-.flower:nth-child(6) { top: 35%; left: 10%; animation-delay: 2s; }
-
-@keyframes float {
-    0%, 100% { transform: translateY(0) rotate(-8deg); }
-    50% { transform: translateY(-25px) rotate(8deg); }
-}
-
-h1 {
-    color: #ffd5ec;
-    font-size: clamp(30px, 6vw, 65px);
     text-align: center;
-    letter-spacing: 5px;
-    text-shadow: 0 0 15px #ff69b4,
-                 0 0 35px #ff1493;
-    animation: glow 2s infinite alternate;
 }
 
-@keyframes glow {
-    from { opacity: .7; }
-    to { opacity: 1; }
+.card {
+    background: rgba(255,255,255,0.85);
+    padding: 35px 25px;
+    border-radius: 25px;
+    width: 88%;
+    max-width: 420px;
+    box-shadow: 0 10px 35px #c58da866;
+    z-index: 2;
+    animation: appear 1s ease;
 }
 
-.heart {
-    color: #ff77bb;
+h1 { color: #e45b91; font-size: 32px; }
+
+p {
+    color: #76546c;
+    line-height: 2;
+    font-size: 17px;
+}
+
+button {
+    border: none;
+    background: #ec77a6;
+    color: white;
+    padding: 11px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 12px;
+    transition: .3s;
+}
+
+button:hover { transform: scale(1.08); }
+
+#effects {
+    display: none;
+    margin-top: 22px;
     font-size: 35px;
-    margin-top: 20px;
-    animation: beat 1s infinite;
+    animation: appear 1s ease;
 }
 
-@keyframes beat {
-    50% { transform: scale(1.4); }
+.emoji {
+    position: fixed;
+    top: -50px;
+    font-size: 28px;
+    pointer-events: none;
+    animation: fall linear forwards;
+    z-index: 5;
 }
 
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1); }
+}
 </style>
 </head>
 
 <body>
 
-<div class="garden">
-    <div class="flower">🌹</div>
-    <div class="flower">🌸</div>
-    <div class="flower">🌷</div>
-    <div class="flower">🌺</div>
-    <div class="flower">🌹</div>
-    <div class="flower">🌻</div>
+<div class="card">
+    <h1>🎂 عيد ميلاد سعيد محمد 🎂</h1>
+
+    <p>
+        كل عام وأنت بألف خير يا محمد 💝<br>
+        يا رب تكون أيامك كلها فرح وسعادة،<br>
+        وتتحقق كل أمنياتك 🌝
+    </p>
+
+    <button onclick="surprise()">اضغط للمفاجأة 💗</button>
+
+    <div id="effects">
+        💐 🌝 🎂 💝 🐳
+        <p>المفاجأة إلك يا محمد! 🎉</p>
+    </div>
 </div>
 
-<h1>HAPPY BIRTHDAY</h1>
-<div class="heart">♥</div>
+<script>
+function surprise() {
+    document.getElementById("effects").style.display = "block";
+
+    const emojis = ["💐","🌝","🎂","💝","🐳","💗","🌸"];
+
+    for(let i = 0; i < 45; i++) {
+        let e = document.createElement("div");
+        e.className = "emoji";
+        e.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+        e.style.left = Math.random()*100 + "vw";
+        e.style.animationDuration = (3 + Math.random()*4) + "s";
+        e.style.animationDelay = Math.random()*2 + "s";
+        document.body.appendChild(e);
+
+        setTimeout(() => e.remove(), 9000);
+    }
+}
+</script>
 
 </body>
 </html>
